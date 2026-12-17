@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Manrope } from 'next/font/google';
+import AppProvider from '@/providers/AppProvider';
+
 import 'modern-normalize/modern-normalize.css';
 import './globals.css';
 
@@ -21,7 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={manrope.variable}>{children}</body>
+      <body className={manrope.variable}>
+        <AppProvider>{children}</AppProvider>
+      </body>
     </html>
   );
 }
