@@ -1,3 +1,5 @@
+@import '../styles/variables.css';
+
 *,
 *::before,
 *::after {
@@ -10,8 +12,16 @@ html {
 
 body {
   margin: 0;
-  min-width: 1024px;
+  min-width: var(--min-page-width);
   min-height: 100vh;
+
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
+
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
 }
 
 h1,
@@ -47,8 +57,17 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
+
 img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
