@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import { Manrope } from 'next/font/google';
+
 import AppProvider from '@/providers/AppProvider';
+import Header from '@/components/Header/Header';
+import Footer from '@/components/Footer/Footer';
 
 import 'modern-normalize/modern-normalize.css';
 import './globals.css';
+import styles from './layout.module.css';
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -24,7 +28,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={manrope.variable}>
-        <AppProvider>{children}</AppProvider>
+        <AppProvider>
+          <div className={styles.layout}>
+            <Header />
+
+            <main className={styles.main}>{children}</main>
+
+            <Footer />
+          </div>
+        </AppProvider>
       </body>
     </html>
   );

@@ -19,6 +19,8 @@
   --min-page-width: 1024px;
   --design-width: 1440px;
   --container-padding: 64px;
+  --header-height: 72px;
+  --footer-height: 88px;
 
   /* Typography */
   --font-weight-regular: 400;
