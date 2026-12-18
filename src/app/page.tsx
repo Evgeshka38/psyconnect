@@ -1,9 +1,11 @@
-import Container from '@/components/Container/Container';
+import HeroSection from '@/components/HeroSection/HeroSection';
+import StatsBar from '@/components/StatsBar/StatsBar';
 
 export default function HomePage() {
   return (
-    <Container>
-      <h1>PsyConnect</h1>
-    </Container>
+    <>
+      <HeroSection />
+      <StatsBar />
+    </>
   );
 }
