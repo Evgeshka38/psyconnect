@@ -1,6 +1,9 @@
 'use client';
 
 import ModalOverlay from '@/components/ModalOverlay/ModalOverlay';
+import RegistrationForm from '@/components/RegistrationForm/RegistrationForm';
+import LoginForm from '@/components/LoginForm/LoginForm';
+
 import { useModalStore } from '@/stores/modalStore';
 
 export default function ModalManager() {
@@ -14,14 +17,18 @@ export default function ModalManager() {
   if (activeModal === 'register') {
     return (
       <ModalOverlay title="Create an Account" onClose={closeModal}>
-        <p>Join PsyConnect to save your favorite specialists and book sessions.</p>
+        <RegistrationForm />
       </ModalOverlay>
     );
   }
 
-  return (
-    <ModalOverlay title="Welcome Back" onClose={closeModal}>
-      <p>Log in to access your favorites and bookings.</p>
-    </ModalOverlay>
-  );
+  if (activeModal === 'login') {
+    return (
+      <ModalOverlay title="Welcome Back" onClose={closeModal}>
+        <LoginForm />
+      </ModalOverlay>
+    );
+  }
+
+  return null;
 }

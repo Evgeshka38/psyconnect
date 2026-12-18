@@ -1,0 +1,93 @@
+.description {
+  margin-bottom: 24px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 20px;
+  margin-top: 24px;
+
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+
+  border: none;
+  border-radius: var(--radius-md);
+
+  transition: background-color var(--transition-duration) var(--transition-timing);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  margin-top: 24px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.switchButton {
+  padding: 0;
+
+  color: var(--color-primary);
+
+  font-size: inherit;
+  font-weight: var(--font-weight-semibold);
+
+  background-color: transparent;
+  border: none;
+}
+
+.switchButton:hover {
+  text-decoration: underline;
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
