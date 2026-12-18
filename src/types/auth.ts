@@ -1,6 +1,8 @@
 export interface User {
+  id: string;
   name: string;
   email: string;
+  avatarUrl: string;
 }
 
 export interface LoginCredentials {
@@ -10,4 +12,12 @@ export interface LoginCredentials {
 
 export interface RegisterCredentials extends LoginCredentials {
   name: string;
+}
+
+export interface AuthResponse {
+  user: User;
+}
+
+export interface SessionResponse {
+  isSessionActive: boolean;
 }

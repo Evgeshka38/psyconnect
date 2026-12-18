@@ -2,10 +2,17 @@
 
 import { Formik, Form } from 'formik';
 import { IconMail, IconLock, IconLoader2 } from '@tabler/icons-react';
+import toast from 'react-hot-toast';
 
 import FormField from '@/components/FormField/FormField';
+
 import { useModalStore } from '@/stores/modalStore';
+import { useAuthStore } from '@/stores/authStore';
+
 import { loginSchema } from '@/lib/validation/auth';
+import { loginUser } from '@/lib/api/auth';
+import { getApiErrorMessage, getApiErrorStatus } from '@/lib/api/errors';
+
 import type { LoginCredentials } from '@/types/auth';
 
 import sharedStyles from '@/styles/auth-form.module.css';
@@ -18,18 +25,34 @@ const initialValues: LoginCredentials = {
 
 export default function LoginForm() {
   const openModal = useModalStore((state) => state.openModal);
+  const closeModal = useModalStore((state) => state.closeModal);
+  const setUser = useAuthStore((state) => state.setUser);
+
+  const handleSubmit = async (values: LoginCredentials): Promise<void> => {
+    try {
+      const { user } = await loginUser({
+        email: values.email.trim(),
+        password: values.password,
+      });
+
+      setUser(user);
+      closeModal();
+    } catch (error) {
+      if (getApiErrorStatus(error) === 401) {
+        toast.error('Invalid email or password.');
+
+        return;
+      }
+
+      toast.error(getApiErrorMessage(error, 'Login failed. Please try again.'));
+    }
+  };
 
   return (
     <div className={styles.login}>
       <p className={sharedStyles.description}>Log in to access your favorites and bookings.</p>
 
-      <Formik
-        initialValues={initialValues}
-        validationSchema={loginSchema}
-        onSubmit={(_values, { setSubmitting }) => {
-          setSubmitting(false);
-        }}
-      >
+      <Formik initialValues={initialValues} validationSchema={loginSchema} onSubmit={handleSubmit}>
         {({ isSubmitting }) => (
           <Form className={sharedStyles.form} noValidate>
             <div className={sharedStyles.fields}>

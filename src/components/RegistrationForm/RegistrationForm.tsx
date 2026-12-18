@@ -2,10 +2,17 @@
 
 import { Formik, Form } from 'formik';
 import { IconUser, IconMail, IconLock, IconLoader2 } from '@tabler/icons-react';
+import toast from 'react-hot-toast';
 
 import FormField from '@/components/FormField/FormField';
+
 import { useModalStore } from '@/stores/modalStore';
+import { useAuthStore } from '@/stores/authStore';
+
 import { registrationSchema } from '@/lib/validation/auth';
+import { registerUser } from '@/lib/api/auth';
+import { getApiErrorMessage, getApiErrorStatus } from '@/lib/api/errors';
+
 import type { RegisterCredentials } from '@/types/auth';
 
 import sharedStyles from '@/styles/auth-form.module.css';
@@ -19,6 +26,29 @@ const initialValues: RegisterCredentials = {
 
 export default function RegistrationForm() {
   const openModal = useModalStore((state) => state.openModal);
+  const closeModal = useModalStore((state) => state.closeModal);
+  const setUser = useAuthStore((state) => state.setUser);
+
+  const handleSubmit = async (values: RegisterCredentials): Promise<void> => {
+    try {
+      const { user } = await registerUser({
+        name: values.name.trim(),
+        email: values.email.trim(),
+        password: values.password,
+      });
+
+      setUser(user);
+      closeModal();
+    } catch (error) {
+      if (getApiErrorStatus(error) === 409) {
+        toast.error('An account with this email already exists.');
+
+        return;
+      }
+
+      toast.error(getApiErrorMessage(error, 'Registration failed. Please try again.'));
+    }
+  };
 
   return (
     <div className={styles.registration}>
@@ -29,9 +59,7 @@ export default function RegistrationForm() {
       <Formik
         initialValues={initialValues}
         validationSchema={registrationSchema}
-        onSubmit={(_values, { setSubmitting }) => {
-          setSubmitting(false);
-        }}
+        onSubmit={handleSubmit}
       >
         {({ isSubmitting }) => (
           <Form className={sharedStyles.form} noValidate>
