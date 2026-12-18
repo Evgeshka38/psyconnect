@@ -4,6 +4,7 @@ import { Manrope } from 'next/font/google';
 import AppProvider from '@/providers/AppProvider';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import ModalManager from '@/components/ModalManager/ModalManager';
 
 import 'modern-normalize/modern-normalize.css';
 import './globals.css';
@@ -36,6 +37,8 @@ export default function RootLayout({
 
             <Footer />
           </div>
+
+          <ModalManager />
         </AppProvider>
       </body>
     </html>

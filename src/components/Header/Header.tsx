@@ -6,7 +6,9 @@ import { IconHeart, IconUser } from '@tabler/icons-react';
 
 import Container from '@/components/Container/Container';
 import Logo from '@/components/Logo/Logo';
+
 import { useAuthStore } from '@/stores/authStore';
+import { useModalStore } from '@/stores/modalStore';
 
 import styles from './Header.module.css';
 
@@ -15,6 +17,7 @@ export default function Header() {
 
   const user = useAuthStore((state) => state.user);
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const openModal = useModalStore((state) => state.openModal);
 
   const getLinkClassName = (href: string) =>
     pathname === href ? `${styles.navLink} ${styles.active}` : styles.navLink;
@@ -75,11 +78,19 @@ export default function Header() {
             </>
           ) : (
             <>
-              <button type="button" className={styles.secondaryButton}>
+              <button
+                type="button"
+                className={styles.secondaryButton}
+                onClick={() => openModal('login')}
+              >
                 Log In
               </button>
 
-              <button type="button" className={styles.primaryButton}>
+              <button
+                type="button"
+                className={styles.primaryButton}
+                onClick={() => openModal('register')}
+              >
                 Sign Up
               </button>
             </>
