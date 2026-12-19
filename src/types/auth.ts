@@ -1,3 +1,5 @@
+import type { Psychologist } from '@/types/psychologist';
+
 export interface User {
   id: string;
   name: string;
@@ -20,4 +22,8 @@ export interface AuthResponse {
 
 export interface SessionResponse {
   isSessionActive: boolean;
+}
+
+export interface CurrentUserResponse extends User {
+  favorites: Psychologist[];
 }

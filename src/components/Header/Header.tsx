@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+
 import { IconHeart, IconUser, IconLoader2 } from '@tabler/icons-react';
+
 import { useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
@@ -15,6 +17,7 @@ import { useModalStore } from '@/stores/modalStore';
 import { useFavoritesStore } from '@/stores/favoritesStore';
 
 import { logoutUser } from '@/lib/api/auth';
+
 import { getApiErrorMessage, getApiErrorStatus } from '@/lib/api/errors';
 
 import styles from './Header.module.css';
@@ -27,7 +30,11 @@ export default function Header() {
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const user = useAuthStore((state) => state.user);
+
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+
+  const isInitializing = useAuthStore((state) => state.isInitializing);
+
   const clearAuth = useAuthStore((state) => state.clearAuth);
 
   const openModal = useModalStore((state) => state.openModal);
@@ -93,7 +100,7 @@ export default function Header() {
               </Link>
             </li>
 
-            {isLoggedIn && (
+            {!isInitializing && isLoggedIn && (
               <li>
                 <Link
                   href="/favorites"
@@ -108,11 +115,18 @@ export default function Header() {
           </ul>
         </nav>
 
-        <div className={styles.auth}>
+        <div
+          className={styles.auth}
+          aria-busy={isInitializing}
+          style={{
+            visibility: isInitializing ? 'hidden' : 'visible',
+          }}
+        >
           {isLoggedIn ? (
             <>
               <div className={styles.user}>
                 <IconUser size={20} aria-hidden="true" />
+
                 <span>Welcome, {user?.name}</span>
               </div>
 
@@ -131,6 +145,7 @@ export default function Header() {
                 type="button"
                 className={styles.secondaryButton}
                 onClick={() => openModal('login')}
+                disabled={isInitializing}
               >
                 Log In
               </button>
@@ -139,6 +154,7 @@ export default function Header() {
                 type="button"
                 className={styles.primaryButton}
                 onClick={() => openModal('register')}
+                disabled={isInitializing}
               >
                 Sign Up
               </button>
