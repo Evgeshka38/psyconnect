@@ -21,3 +21,8 @@ export interface Psychologist {
 }
 
 export type PsychologistPreview = Pick<Psychologist, '_id' | 'name' | 'avatar_url'>;
+
+export interface PsychologistsResponse {
+  items: Psychologist[];
+  total?: number;
+}

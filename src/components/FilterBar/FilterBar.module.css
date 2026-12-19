@@ -1,0 +1,79 @@
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  width: 100%;
+  min-height: 72px;
+  margin-bottom: 32px;
+  padding: 16px;
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.heading {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--color-text-primary);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+}
+
+.filters {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 88px;
+}
+
+.clearButton {
+  padding: 0;
+
+  color: var(--color-primary);
+  background-color: transparent;
+
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  white-space: nowrap;
+
+  border: none;
+
+  transition: color var(--transition-duration) var(--transition-timing);
+}
+
+.clearButton:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 1200px) {
+  .filterBar {
+    gap: 16px;
+  }
+
+  .filters {
+    gap: 12px;
+  }
+}
