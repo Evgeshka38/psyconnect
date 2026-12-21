@@ -4,6 +4,10 @@ PsyConnect is a web application that helps users find verified
 psychologists, explore their professional profiles, save favorite
 specialists, and book therapy sessions online.
 
+## Live Demo
+
+[View PsyConnect on Vercel](https://psyconnect-nine.vercel.app/)
+
 ## Features
 
 - Landing page with platform information and statistics.
