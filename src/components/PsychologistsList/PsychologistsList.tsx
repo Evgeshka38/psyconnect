@@ -7,6 +7,8 @@ import toast from 'react-hot-toast';
 import PsychologistCard from '@/components/PsychologistCard/PsychologistCard';
 
 import { usePsychologists } from '@/hooks/usePsychologists';
+import { useToggleFavorite } from '@/hooks/useToggleFavorite';
+
 import { getApiErrorMessage } from '@/lib/api/errors';
 
 import type { PsychologistFilters } from '@/types/filters';
@@ -29,6 +31,8 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
     fetchNextPage,
     refetch,
   } = usePsychologists(filters);
+
+  const { toggleFavorite, isPending: isUpdatingFavorites } = useToggleFavorite();
 
   const psychologists = data?.pages.flatMap((page) => page.items) ?? [];
 
@@ -81,7 +85,10 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
       <ul className={styles.list}>
         {psychologists.map((psychologist) => (
           <li key={psychologist._id} className={styles.item}>
-            <PsychologistCard psychologist={psychologist} />
+            <PsychologistCard
+              psychologist={psychologist}
+              onToggleFavorite={isUpdatingFavorites ? undefined : toggleFavorite}
+            />
           </li>
         ))}
       </ul>
