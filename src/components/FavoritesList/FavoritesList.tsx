@@ -14,6 +14,7 @@ import { getApiErrorMessage, getApiErrorStatus } from '@/lib/api/errors';
 
 import { useAuthStore } from '@/stores/authStore';
 import { useFavoritesStore } from '@/stores/favoritesStore';
+import { useModalStore } from '@/stores/modalStore';
 
 import styles from './FavoritesList.module.css';
 
@@ -25,6 +26,8 @@ export default function FavoritesList() {
   const clearAuth = useAuthStore((state) => state.clearAuth);
 
   const clearFavorites = useFavoritesStore((state) => state.clearFavorites);
+
+  const openBooking = useModalStore((state) => state.openBooking);
 
   useEffect(() => {
     if (!error) {
@@ -77,6 +80,7 @@ export default function FavoritesList() {
             <PsychologistCard
               psychologist={psychologist}
               onToggleFavorite={isUpdatingFavorites ? undefined : toggleFavorite}
+              onBookSession={openBooking}
             />
           </li>
         ))}

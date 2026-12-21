@@ -8,6 +8,7 @@ import PsychologistCard from '@/components/PsychologistCard/PsychologistCard';
 
 import { usePsychologists } from '@/hooks/usePsychologists';
 import { useToggleFavorite } from '@/hooks/useToggleFavorite';
+import { useModalStore } from '@/stores/modalStore';
 
 import { getApiErrorMessage } from '@/lib/api/errors';
 
@@ -33,6 +34,8 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
   } = usePsychologists(filters);
 
   const { toggleFavorite, isPending: isUpdatingFavorites } = useToggleFavorite();
+
+  const openBooking = useModalStore((state) => state.openBooking);
 
   const psychologists = data?.pages.flatMap((page) => page.items) ?? [];
 
@@ -88,6 +91,7 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
             <PsychologistCard
               psychologist={psychologist}
               onToggleFavorite={isUpdatingFavorites ? undefined : toggleFavorite}
+              onBookSession={openBooking}
             />
           </li>
         ))}
