@@ -8,6 +8,8 @@ import { addFavorite, removeFavorite } from '@/lib/api/favorites';
 
 import { getApiErrorMessage, getApiErrorStatus } from '@/lib/api/errors';
 
+import { showSignInToast } from '@/lib/utils/showSignInToast';
+
 import { useFavorites } from '@/hooks/useFavorites';
 
 import { useAuthStore } from '@/stores/authStore';
@@ -27,7 +29,9 @@ export function useToggleFavorite() {
   const queryClient = useQueryClient();
 
   const user = useAuthStore((state) => state.user);
+
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+
   const isInitializing = useAuthStore((state) => state.isInitializing);
 
   const setFavorites = useFavoritesStore((state) => state.setFavorites);
@@ -84,15 +88,14 @@ export function useToggleFavorite() {
 
       if (getApiErrorStatus(error) === 401) {
         useAuthStore.getState().clearAuth();
+
         useFavoritesStore.getState().clearFavorites();
 
         queryClient.removeQueries({
           queryKey: ['favorites', userId],
         });
 
-        toast.error('Sign in required', {
-          id: 'sign-in-required',
-        });
+        showSignInToast();
 
         return;
       }
@@ -107,9 +110,7 @@ export function useToggleFavorite() {
     }
 
     if (!isLoggedIn || !user) {
-      toast.error('Sign in required', {
-        id: 'sign-in-required',
-      });
+      showSignInToast();
 
       return;
     }
@@ -123,6 +124,7 @@ export function useToggleFavorite() {
     if (!favorites) {
       if (favoritesQuery.isError) {
         toast.error('Unable to load favorites.');
+
         void favoritesQuery.refetch();
       }
 
