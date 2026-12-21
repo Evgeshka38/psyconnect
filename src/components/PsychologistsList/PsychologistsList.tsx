@@ -5,9 +5,12 @@ import { IconLoader2 } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 
 import PsychologistCard from '@/components/PsychologistCard/PsychologistCard';
+import SkeletonCard from '@/components/SkeletonCard/SkeletonCard';
+import EmptyState from '@/components/EmptyState/EmptyState';
 
 import { usePsychologists } from '@/hooks/usePsychologists';
 import { useToggleFavorite } from '@/hooks/useToggleFavorite';
+
 import { useModalStore } from '@/stores/modalStore';
 
 import { getApiErrorMessage } from '@/lib/api/errors';
@@ -49,11 +52,15 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
 
   if (isPending) {
     return (
-      <div className={styles.status} role="status">
-        <IconLoader2 size={32} className={styles.spinner} aria-hidden="true" />
-
-        <span>Loading specialists...</span>
-      </div>
+      <section className={styles.section} aria-label="Loading specialists" aria-busy="true">
+        <ul className={styles.list}>
+          {Array.from({ length: 4 }, (_, index) => (
+            <li key={`skeleton-${index}`} className={styles.item} aria-hidden="true">
+              <SkeletonCard />
+            </li>
+          ))}
+        </ul>
+      </section>
     );
   }
 
@@ -70,21 +77,15 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
   }
 
   if (!psychologists.length) {
-    return (
-      <div className={styles.status}>
-        <h2>No specialists found</h2>
-
-        <p>Try adjusting your filters to find the right specialist for you.</p>
-
-        <button type="button" className={styles.button} onClick={onClearFilters}>
-          Clear filters
-        </button>
-      </div>
-    );
+    return <EmptyState onClearFilters={onClearFilters} />;
   }
 
   return (
-    <section className={styles.section} aria-label="Psychologists list">
+    <section
+      className={styles.section}
+      aria-label="Psychologists list"
+      aria-busy={isFetchingNextPage}
+    >
       <ul className={styles.list}>
         {psychologists.map((psychologist) => (
           <li key={psychologist._id} className={styles.item}>
@@ -95,6 +96,13 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
             />
           </li>
         ))}
+
+        {isFetchingNextPage &&
+          Array.from({ length: 4 }, (_, index) => (
+            <li key={`next-skeleton-${index}`} className={styles.item} aria-hidden="true">
+              <SkeletonCard />
+            </li>
+          ))}
       </ul>
 
       {hasNextPage && (

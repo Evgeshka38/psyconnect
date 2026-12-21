@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect } from 'react';
-import { IconLoader2 } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 
 import PsychologistCard from '@/components/PsychologistCard/PsychologistCard';
 import EmptyStateFavorites from '@/components/EmptyStateFavorites/EmptyStateFavorites';
+import SkeletonCard from '@/components/SkeletonCard/SkeletonCard';
 
 import { useFavorites } from '@/hooks/useFavorites';
 import { useToggleFavorite } from '@/hooks/useToggleFavorite';
@@ -48,11 +48,15 @@ export default function FavoritesList() {
 
   if (isPending) {
     return (
-      <div className={styles.status} role="status">
-        <IconLoader2 size={32} className={styles.spinner} aria-hidden="true" />
-
-        <span>Loading favorites...</span>
-      </div>
+      <section className={styles.section} aria-label="Loading favorites" aria-busy="true">
+        <ul className={styles.list}>
+          {Array.from({ length: 2 }, (_, index) => (
+            <li key={`favorite-skeleton-${index}`} className={styles.item} aria-hidden="true">
+              <SkeletonCard />
+            </li>
+          ))}
+        </ul>
+      </section>
     );
   }
 

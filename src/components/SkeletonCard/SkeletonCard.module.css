@@ -1,0 +1,286 @@
+.card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 24px;
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+
+  min-height: 12px;
+  margin-bottom: 16px;
+}
+
+.badge,
+.favorite,
+.avatar,
+.name,
+.rating,
+.experience,
+.language,
+.tag,
+.descriptionLine,
+.descriptionLineShort,
+.condition,
+.price,
+.readMore,
+.bookButton {
+  position: relative;
+
+  flex-shrink: 0;
+
+  background-color: #e9eeec;
+
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.badge::after,
+.favorite::after,
+.avatar::after,
+.name::after,
+.rating::after,
+.experience::after,
+.language::after,
+.tag::after,
+.descriptionLine::after,
+.descriptionLineShort::after,
+.condition::after,
+.price::after,
+.readMore::after,
+.bookButton::after {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 100%
+  );
+
+  content: '';
+
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.badge {
+  width: 136px;
+  height: 22px;
+
+  margin-top: -8px;
+  margin-left: -8px;
+
+  border-radius: var(--radius-full);
+}
+
+.favorite {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+}
+
+.profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+}
+
+.profileInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+  padding-right: 24px;
+}
+
+.name {
+  width: 65%;
+  height: 28px;
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating {
+  width: 38px;
+  height: 14px;
+}
+
+.experience {
+  width: 86px;
+  height: 14px;
+}
+
+.language {
+  width: 46px;
+  height: 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  width: 72px;
+  height: 26px;
+}
+
+.tag:last-child {
+  width: 104px;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 16px;
+}
+
+.descriptionLine {
+  width: 100%;
+  height: 14px;
+}
+
+.descriptionLineShort {
+  width: 88%;
+  height: 14px;
+}
+
+.conditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 24px;
+}
+
+.condition {
+  width: 64px;
+  height: 30px;
+
+  border-radius: var(--radius-full);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.price {
+  width: 112px;
+  height: 28px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.readMore {
+  width: 126px;
+  height: 38px;
+
+  border-radius: 8px;
+}
+
+.bookButton {
+  width: 132px;
+  height: 38px;
+
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 1200px) {
+  .card {
+    padding: 20px;
+  }
+
+  .profile {
+    gap: 16px;
+  }
+
+  .name {
+    height: 26px;
+  }
+
+  .readMore {
+    width: 108px;
+  }
+
+  .bookButton {
+    width: 116px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge::after,
+  .favorite::after,
+  .avatar::after,
+  .name::after,
+  .rating::after,
+  .experience::after,
+  .language::after,
+  .tag::after,
+  .descriptionLine::after,
+  .descriptionLineShort::after,
+  .condition::after,
+  .price::after,
+  .readMore::after,
+  .bookButton::after {
+    animation: none;
+  }
+}
