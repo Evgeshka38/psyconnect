@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PsyConnect
+
+PsyConnect is a web application that helps users find verified
+psychologists, explore their professional profiles, save favorite
+specialists, and book therapy sessions online.
+
+## Features
+
+- Landing page with platform information and statistics.
+- Psychologists catalog with detailed specialist profiles.
+- Filtering by specialization, therapeutic approach, and session price.
+- Pagination with incremental loading.
+- Expandable psychologist cards with client reviews.
+- User registration and authentication.
+- Cookie-based authentication and session restoration.
+- Protected favorites page.
+- Adding and removing favorite psychologists.
+- Session booking with form validation and confirmation.
+- Custom toast notifications.
+- Animated skeleton loaders.
+- Empty states and custom error pages.
+
+## Tech Stack
+
+| Technology       | Purpose                               |
+| ---------------- | ------------------------------------- |
+| Next.js 15       | React framework and App Router        |
+| React            | User interface                        |
+| TypeScript       | Static typing                         |
+| CSS Modules      | Component styling                     |
+| Modern Normalize | Browser style normalization           |
+| Zustand          | Global state management               |
+| TanStack Query   | Server state, caching, and pagination |
+| Axios            | HTTP requests                         |
+| Formik           | Form management                       |
+| Yup              | Form validation                       |
+| Tabler Icons     | Interface icons                       |
+| React Hot Toast  | Toast notifications                   |
+| ESLint           | Code quality                          |
+| Prettier         | Code formatting                       |
+
+## Project Structure
+
+```text
+src/
+├── app/          # Application routes and layouts
+├── components/   # Reusable UI components
+├── constants/    # Application constants and filter options
+├── hooks/        # Custom React hooks
+├── lib/          # API, validation, and utility functions
+├── providers/    # Application context providers
+├── stores/       # Zustand stores
+├── styles/       # Shared styles and design tokens
+└── types/        # TypeScript interfaces and types
+```
+
+## Application Routes
+
+| Route          | Description            | Access  |
+| -------------- | ---------------------- | ------- |
+| /              | Home page              | Public  |
+| /psychologists | Psychologists catalog  | Public  |
+| /favorites     | Favorite psychologists | Private |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22 LTS
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Evgeshka38/psyconnect.git
+cd psyconnect
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+### Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=https://psy-connect.b.goit.study/api
+```
+
+### Development
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Available Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command           | Description              |
+| ----------------- | ------------------------ |
+| npm run dev       | Start development server |
+| npm run build     | Create production build  |
+| npm run start     | Start production server  |
+| npm run lint      | Check code quality       |
+| npm run typecheck | Run TypeScript checks    |
+| npm run format    | Format source code       |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application integrates with the PsyConnect REST API.
 
-## Deploy on Vercel
+Base URL:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+https://psy-connect.b.goit.study/api
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Swagger documentation:
+
+https://psy-connect.b.goit.study/api-docs
+
+Authentication uses HTTP-only cookies. Axios requests are
+configured to include credentials.
+
+## Deployment
+
+The application can be deployed to Vercel.
+
+Configure the `NEXT_PUBLIC_API_URL` environment variable in the
+Vercel project settings before deployment.
+
+## Author
+
+Evgeshka38
+
+[GitHub Profile](https://github.com/Evgeshka38)
+
+---
+
+Developed as part of the GoIT Full Stack Developer program.
