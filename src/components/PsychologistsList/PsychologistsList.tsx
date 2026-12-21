@@ -105,22 +105,34 @@ export default function PsychologistsList({ filters, onClearFilters }: Psycholog
           ))}
       </ul>
 
-      {hasNextPage && (
-        <div className={styles.pagination}>
+      <div className={styles.pagination}>
+        {hasNextPage ? (
           <button
             type="button"
             className={styles.loadMoreButton}
             disabled={isFetchingNextPage}
             aria-busy={isFetchingNextPage}
+            aria-label={
+              isFetchingNextPage ? 'Loading more psychologists' : 'Load more psychologists'
+            }
             onClick={() => void fetchNextPage()}
           >
-            {isFetchingNextPage && (
-              <IconLoader2 size={18} className={styles.spinner} aria-hidden="true" />
+            {isFetchingNextPage ? (
+              <IconLoader2 size={20} className={styles.spinner} aria-hidden="true" />
+            ) : (
+              'Load more psychologists'
             )}
-            Load more psychologists
           </button>
-        </div>
-      )}
+        ) : !isError ? (
+          <p className={styles.endMessage} role="status">
+            You&apos;ve seen all specialists.
+          </p>
+        ) : (
+          <button type="button" className={styles.button} onClick={() => void refetch()}>
+            Try again
+          </button>
+        )}
+      </div>
     </section>
   );
 }

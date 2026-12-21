@@ -10,14 +10,14 @@ export default function EmptyStateFavorites() {
         <IconHeart size={32} stroke={1.5} aria-hidden="true" />
       </div>
 
-      <h2 className={styles.title}>No favorites yet</h2>
+      <h2 className={styles.title}>You haven&apos;t saved any specialists yet.</h2>
 
       <p className={styles.description}>
-        Browse psychologists and save your favorite specialists to find them here.
+        Browse our catalog and tap the heart icon to add specialists to your favorites.
       </p>
 
       <Link href="/psychologists" className={styles.button}>
-        Browse psychologists
+        Browse Psychologists
       </Link>
     </section>
   );

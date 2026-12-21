@@ -30,6 +30,7 @@
   justify-content: center;
   gap: 8px;
 
+  min-width: 232px;
   min-height: 48px;
   padding: 12px 32px;
 
@@ -37,16 +38,16 @@
   background-color: transparent;
 
   font-size: 14px;
-  font-weight: var(--font-weight-medium);
-  line-height: 1.5;
-  white-space: nowrap;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
 
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-full);
 
   transition:
+    color var(--transition-duration) var(--transition-timing),
     background-color var(--transition-duration) var(--transition-timing),
-    color var(--transition-duration) var(--transition-timing);
+    border-color var(--transition-duration) var(--transition-timing);
 }
 
 .loadMoreButton:hover:not(:disabled) {
@@ -56,34 +57,15 @@
 
 .loadMoreButton:disabled {
   opacity: 0.65;
+  cursor: wait;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 44px;
-  padding: 12px 24px;
-
-  color: var(--color-surface);
-  background-color: var(--color-primary);
+.endMessage {
+  color: var(--color-text-secondary);
 
   font-size: 14px;
-  font-weight: var(--font-weight-semibold);
-
-  border: none;
-  border-radius: var(--radius-md);
-
-  transition: background-color var(--transition-duration) var(--transition-timing);
-}
-
-.button:hover:not(:disabled) {
-  background-color: var(--color-primary-hover);
-}
-
-.button:disabled {
-  opacity: 0.65;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .status {
@@ -99,6 +81,30 @@
   text-align: center;
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 12px 24px;
+
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+
+  border: none;
+  border-radius: var(--radius-md);
+
+  transition: background-color var(--transition-duration) var(--transition-timing);
+}
+
+.button:hover {
+  background-color: var(--color-primary-hover);
+}
+
 .spinner {
   color: inherit;
   animation: spin 800ms linear infinite;
@@ -107,5 +113,11 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
   }
 }

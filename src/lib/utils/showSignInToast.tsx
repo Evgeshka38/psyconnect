@@ -14,7 +14,7 @@ export function showSignInToast() {
       ) : null,
     {
       id: SIGN_IN_TOAST_ID,
-      duration: 6000,
+      duration: 4000,
       position: 'bottom-right',
     },
   );

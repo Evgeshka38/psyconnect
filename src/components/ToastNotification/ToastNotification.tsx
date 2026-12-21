@@ -1,6 +1,6 @@
 'use client';
 
-import { IconInfoCircle, IconX } from '@tabler/icons-react';
+import { IconLock, IconX } from '@tabler/icons-react';
 
 import { useModalStore } from '@/stores/modalStore';
 
@@ -21,13 +21,15 @@ export default function ToastNotification({ onClose }: ToastNotificationProps) {
   return (
     <div className={styles.toast} role="status">
       <div className={styles.icon}>
-        <IconInfoCircle size={24} stroke={1.5} aria-hidden="true" />
+        <IconLock size={24} stroke={1.5} aria-hidden="true" />
       </div>
 
       <div className={styles.content}>
         <h3 className={styles.title}>Sign in required</h3>
 
-        <p className={styles.description}>Please log in to save your favorite psychologists.</p>
+        <p className={styles.description}>
+          Please log in or create an account to save specialists to your favorites.
+        </p>
 
         <button type="button" className={styles.loginButton} onClick={handleLogin}>
           Log In

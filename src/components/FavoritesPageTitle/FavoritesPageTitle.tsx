@@ -5,7 +5,7 @@ export default function FavoritesPageTitle() {
     <div className={styles.heading}>
       <h1 className={styles.title}>Your Favorites</h1>
 
-      <p className={styles.description}>Your saved psychologists in one place.</p>
+      <p className={styles.description}>Specialists you&apos;ve saved for quick access.</p>
     </div>
   );
 }
